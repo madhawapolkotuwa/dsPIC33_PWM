@@ -1,0 +1,48 @@
+{
+    "version": "1.9",
+    "configurations": [
+        {
+            "name": "default",
+            "id": "conf1",
+            "device": "dsPIC33CH512MP508",
+            "imagePath": "./out/dsPIC33_PWM/default.elf",
+            "tool": "PICkit 5",
+            "packs": [
+                {
+                    "name": "dsPIC33CH-MP_DFP",
+                    "vendor": "Microchip",
+                    "version": "1.15.378"
+                }
+            ],
+            "fileSet": "default",
+            "toolchain": "default-XC16"
+        }
+    ],
+    "propertyGroups": [
+        {
+            "name": "default-XC16",
+            "type": "toolchain",
+            "provider": "microchip.toolchains:xc16@2.10",
+            "properties": {
+                "compiler.isolate-each-function": true,
+                "compiler.optimization-level": "-O1",
+                "compiler.place-data-into-section": true,
+                "linker.heap-size": "0",
+                "linker.remove-unused-sections": true,
+                "compiler++.isolate-each-function": true,
+                "compiler++.optimization-level": "-O1"
+            }
+        }
+    ],
+    "fileSets": [
+        {
+            "name": "default",
+            "files": [
+                {
+                    "include": "**/*",
+                    "exclude": "**/(_build|out|cmake|.vscode)/**/*"
+                }
+            ]
+        }
+    ]
+}
